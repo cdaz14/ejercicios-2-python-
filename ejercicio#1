@@ -1,0 +1,33 @@
+def parse_input(user_input: str) -> tuple[int, str] | None:
+    """Convierte la entrada en (edad, nombre). Retorna None si es inválida."""
+    try:
+        age_str, name = user_input.split(",")
+        age = int(age_str.strip())
+        name = name.strip()
+        return age, name
+    except (ValueError, IndexError):
+        return None
+
+
+def is_valid_user(age: int, name: str) -> bool:
+    """Valida que la edad y el nombre sean correctos."""
+    return 0 < age < 150 and bool(name)
+
+
+def main():
+    user_input = input("Ingrese datos en formato 'edad,nombre': ")
+    parsed = parse_input(user_input)
+
+    if parsed is None:
+        print("Error: entrada inválida")
+        return
+
+    age, name = parsed
+    if is_valid_user(age, name):
+        print("OK")
+    else:
+        print("Error")
+
+
+if __name__ == "__main__":
+    main()
